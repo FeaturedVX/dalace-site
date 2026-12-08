@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pulse — Соцсеть и Чат</title>
+  <title>Pulse — Чат</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="logo" style="cursor:pointer;" onclick="goHome()">Pulse</div>
     <nav class="nav" id="mainNav" style="display:none;">
-      <button class="nav-btn active" data-tab="feed">Рекомендации</button>
+      <button class="nav-btn active" data-tab="room">Общий чат</button>
+      <button class="nav-btn" data-tab="chat">Личные</button>
       <button class="nav-btn" data-tab="search">Поиск</button>
-      <button class="nav-btn" data-tab="chat">Чат</button>
       <button class="nav-btn" data-tab="profile">Мой профиль</button>
     </nav>
     <div id="authHeader"></div>
@@ -34,13 +34,29 @@
     </section>
 
     <div id="appContent" style="display:none;">
-      <section id="tab-feed" class="tab-view">
-        <div class="card">
-          <h3>Новый пост</h3>
-          <textarea id="postInput" rows="3" placeholder="Что нового?"></textarea>
-          <button id="publishPostBtn" class="btn-primary">Опубликовать</button>
+      <section id="tab-room" class="tab-view">
+        <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;height:560px;">
+          <div class="chat-header">Общий чат участников</div>
+          <div id="roomMessages" class="chat-messages"></div>
+          <form id="roomForm" class="chat-input-row">
+            <input type="text" id="roomInput" placeholder="Написать в общий чат..." required />
+            <button type="submit" class="btn-primary">Отправить</button>
+          </form>
         </div>
-        <div id="feedList"></div>
+      </section>
+
+      <section id="tab-chat" class="tab-view" style="display:none;">
+        <div class="chat-layout card">
+          <div class="chat-sidebar" id="chatDialogs"></div>
+          <div class="chat-main">
+            <div class="chat-header" id="chatPeerHeader">Выберите собеседника во вкладке «Поиск» или слева</div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-input-row" id="chatForm" style="display:none;">
+              <input type="text" id="chatInput" placeholder="Написать сообщение..." required />
+              <button type="submit" class="btn-primary">Отправить</button>
+            </form>
+          </div>
+        </div>
       </section>
 
       <section id="tab-search" class="tab-view" style="display:none;">
@@ -52,7 +68,7 @@
 
       <section id="tab-user-profile" class="tab-view" style="display:none;">
         <div style="margin-bottom:12px;">
-          <button class="btn-secondary" onclick="goHome()">← Назад к ленте</button>
+          <button class="btn-secondary" onclick="goHome()">← Назад в общий чат</button>
         </div>
         <div class="card profile-preview">
           <div class="banner" id="viewBanner"></div>
@@ -67,24 +83,8 @@
             </div>
             <div style="display:flex;gap:8px;margin-top:10px;">
               <button id="viewCopyLinkBtn" class="btn-secondary">Скопировать ссылку</button>
-              <button id="viewWriteBtn" class="btn-primary">Написать сообщение</button>
+              <button id="viewWriteBtn" class="btn-primary">Написать в ЛС</button>
             </div>
-          </div>
-        </div>
-        <h3 style="margin:16px 0 10px;">Посты пользователя</h3>
-        <div id="viewUserPosts"></div>
-      </section>
-
-      <section id="tab-chat" class="tab-view" style="display:none;">
-        <div class="chat-layout card">
-          <div class="chat-sidebar" id="chatDialogs"></div>
-          <div class="chat-main">
-            <div class="chat-header" id="chatPeerHeader">Выберите собеседника во вкладке «Поиск» или слева</div>
-            <div class="chat-messages" id="chatMessages"></div>
-            <form class="chat-input-row" id="chatForm" style="display:none;">
-              <input type="text" id="chatInput" placeholder="Написать сообщение..." required />
-              <button type="submit" class="btn-primary">Отправить</button>
-            </form>
           </div>
         </div>
       </section>
