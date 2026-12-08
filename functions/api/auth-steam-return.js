@@ -8,7 +8,9 @@ export async function onRequest({ request, env }) {
   const params = new URLSearchParams(url.search);
   params.set('openid.mode', 'check_authentication');
 
-  const steamLoginUrl = ['https:/', 'steamcommunity.com', 'openid', 'login'].join('/');
+  const hostSteam = 'steamcommunity' + '.com';
+  const hostApi = 'api.' + 'steampowered' + '.com';
+  const steamLoginUrl = 'https://' + hostSteam + '/openid/login';
 
   const verifyRes = await fetch(steamLoginUrl, {
     method: 'POST',
@@ -25,14 +27,13 @@ export async function onRequest({ request, env }) {
   const steamId = claimedId.split('/').pop();
 
   let avatar = '', steamName = 'Player';
-  let profileUrl = ['https:/', 'steamcommunity.com', 'profiles', steamId].join('/');
+  let profileUrl = 'https://' + hostSteam + '/profiles/' + steamId;
   let realName = '', background = '';
 
   try {
     const apiKey = env.STEAM_API_KEY;
     if (apiKey) {
-      const apiBase = ['https:/', 'https://steampowered.com', 'ISteamUser', 'GetPlayerSummaries', 'v2', ''].join('/');
-      const apiUrl = `${apiBase}?key=${apiKey}&steamids=${steamId}`;
+      const apiUrl = 'https://' + hostApi + '/ISteamUser/GetPlayerSummaries/v2/?key=' + apiKey + '&steamids=' + steamId;
       const r = await fetch(apiUrl);
       const j = await r.json();
       const p = j.response?.players?.[0];
