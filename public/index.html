@@ -7,6 +7,40 @@
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+<section id="homeReviewsSection" style="max-width:1100px;margin:48px auto;padding:0 20px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+    <h2 style="margin:0;">Отзывы игроков</h2>
+    <a href="/reviews.html" style="background:#5865f2;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;">Все отзывы и оставить свой →</a>
+  </div>
+  <div id="homeReviewsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;"></div>
+</section>
+
+<script>
+  (async function loadHomeReviews() {
+    const grid = document.getElementById('homeReviewsGrid');
+    if (!grid) return;
+    try {
+      const res = await fetch('/api/reviews');
+      const data = await res.json();
+      const top = (data.reviews || []).slice(0, 3);
+      if (!top.length) {
+        grid.innerHTML = '\u003cp style="opacity:0.6;"\u003eПока нет отзывов — станьте первым на странице отзывов!\u003c/p\u003e';
+        return;
+      }
+      const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('\u003c', '&lt;').replaceAll('\u003e', '&gt;');
+      grid.innerHTML = top.map(r => {
+        const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
+        return `\u003cdiv style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;"\u003e` +
+          `\u003cdiv style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"\u003e` +
+            `\u003cimg src="${esc(r.avatar || '')}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" onerror="this.style.visibility='hidden'"\u003e` +
+            `\u003cdiv\u003e\u003cstrong\u003e${esc(r.steam_name)}\u003c/strong\u003e\u003cdiv style="color:#fbbf24;font-size:13px;"\u003e${stars}\u003c/div\u003e\u003c/div\u003e` +
+          `\u003c/div\u003e` +
+          `\u003cp style="margin:0;opacity:0.88;line-height:1.45;"\u003e${esc(r.content)}\u003c/p\u003e` +
+        `\u003c/div\u003e`;
+      }).join('');
+    } catch {}
+  })();
+</script>
 
 <header class="topbar">
   <div class="nav-container">
@@ -14,6 +48,7 @@
       <a href="/" class="nav-link active">Главная</a>
       <a href="/news.html" class="nav-link">Новости</a>
       <a href="/builds.html" class="nav-link">Сборки</a>
+      <a href="/reviews.html">Отзывы</a>
     </nav>
     <div class="nav-auth">
       <a href="/profile.html" class="user-chip" id="userChip" style="display:none">
