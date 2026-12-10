@@ -28,7 +28,6 @@ async function initSlider() {
     return;
   }
 
-  // Рендерим слайды в новом горизонтальном формате
   track.innerHTML = items.map(n => `
     <div class="slide">
       <div class="slide-content">
@@ -43,7 +42,7 @@ async function initSlider() {
   `).join('');
 
   dotsContainer.innerHTML = items.map((_, i) => 
-    `<button class="slider-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></button>`
+    `<button class="slider-dot ${i === 0 ? 'active' : ''}" data-index="${i}" style="border-radius: 2px;"></button>`
   ).join('');
 
   const dots = document.querySelectorAll('.slider-dot');
