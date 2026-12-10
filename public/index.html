@@ -6,45 +6,41 @@
 <title>dalace client — Главная</title>
 <link rel="stylesheet" href="/css/style.css">
 <style>
-  /* Сетка: слева главный экран, справа широкие новости */
+  /* Сетка: слева главный экран, справа новости */
   .main-layout {
     display: grid;
-    grid-template-columns: 420px 1fr; /* Слева фикс. ширина, справа всё остальное */
-    gap: 32px;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
     align-items: stretch;
-    margin-bottom: 60px;
+    margin-bottom: 48px;
   }
 
   @media (max-width: 1000px) {
-    .main-layout {
-      grid-template-columns: 1fr;
-    }
+    .main-layout { grid-template-columns: 1fr; }
   }
 
-  /* Левая колонка */
+  /* СТРОГИЕ КВАДРАТНЫЕ БЛОКИ */
+  .hero-left, .news-right, .info-box {
+    background: rgba(15, 18, 22, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 4px; /* Строгие углы */
+    padding: 32px;
+    backdrop-filter: blur(10px);
+  }
+
   .hero-left {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: rgba(15, 18, 22, 0.85);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 40px 24px;
-    backdrop-filter: blur(10px);
   }
 
   /* Правая колонка (Новости) */
   .news-right {
-    background: rgba(15, 18, 22, 0.85);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 24px;
     display: flex;
     flex-direction: column;
-    backdrop-filter: blur(10px);
-    overflow: hidden; /* Обрезаем лишнее */
+    padding: 24px;
   }
 
   .news-right .slider-container {
@@ -53,91 +49,103 @@
     box-shadow: none;
     margin: 0;
     position: relative;
-  }
-
-  /* Широкий слайд */
-  .news-right .slider-track {
-    height: 100%;
-    min-height: 280px;
-  }
-
-  .news-right .slide {
-    display: flex;
-  }
-
-  .news-right .slide-content {
-    display: flex;
-    flex-direction: row; /* Картинка и текст в ряд */
-    width: 100%;
-    height: 100%;
-    background: var(--panel-solid);
-    border-radius: 12px;
+    border-radius: 4px;
     overflow: hidden;
   }
 
-  /* Картинка на весь левый бок слайда */
-  .news-right .slide-img {
-    flex: 1;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-    min-height: 250px;
-  }
-  
-  /* Градиент поверх картинки для читаемости текста (если текст поверх) */
-  .news-right .slide-img::after {
-    display: none; /* Убираем градиент, так как текст будет справа */
+  .news-right .slider-track {
+    height: 100%;
+    min-height: 350px;
   }
 
-  /* Текст справа */
+  /* Новый формат новости: картинка на весь блок, текст поверх снизу */
+  .news-right .slide-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block; /* Убираем flex */
+  }
+
+  .news-right .slide-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+  }
+
+  /* Темный градиент снизу, чтобы текст читался поверх картинки */
+  .news-right .slide-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 40%, transparent 100%);
+    z-index: 2;
+  }
+
   .news-right .slide-text {
-    flex: 1;
-    padding: 32px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px;
+    z-index: 3;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    background: var(--panel-solid);
+    justify-content: flex-end;
   }
 
   .news-right .slide-text h3 {
-    font-size: 24px;
-    margin-bottom: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
     line-height: 1.3;
   }
 
   .news-right .slide-text p {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.6;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.5;
     display: -webkit-box;
-    -webkit-line-clamp: 4; /* Ограничиваем текст 4 строками */
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
-  .news-right .section-title {
-    font-size: 22px;
-    margin-bottom: 20px;
-    text-align: left;
-    padding-bottom: 0;
-  }
-  .news-right .section-title::before {
-    left: 0;
-    transform: none;
+  .news-right .news-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--acc);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    background: rgba(0,0,0,0.5);
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 2px;
   }
 
-  /* Дополнительные секции под сеткой */
-  .extra-sections {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    margin-bottom: 60px;
+  .news-right .section-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+    text-align: left;
+    font-weight: 700;
   }
-  .info-box {
-    background: rgba(20, 24, 30, 0.6);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 40px;
+  
+  /* Фикс виджета */
+  .widget-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .widget-container iframe {
+    display: block;
+    width: 100%;
+    height: 190px;
+    border: none;
+    border-radius: 4px;
+    background: #171a21;
   }
 </style>
 </head>
@@ -165,22 +173,23 @@
   <div class="main-layout">
     <!-- ЛЕВАЯ ЧАСТЬ -->
     <div class="hero-left">
-      <div class="logo-container" style="margin-bottom: 16px;">
-        <img src="/assets/icons/logo.png" alt="logo" class="app-icon" style="width: 100px; height: 100px;" onerror="this.style.display='none'">
+      <div class="logo-container" style="margin-bottom: 24px;">
+        <img src="/assets/icons/logo.png" alt="logo" class="app-icon" style="width: 100px; height: 100px; border-radius: 12px;" onerror="this.style.display='none'">
       </div>
-      <h1 style="font-size: 42px; margin-bottom: 12px;">dalace client</h1>
-      <p style="font-size: 16px; margin-bottom: 24px;">
+      <h1 style="font-size: 36px; margin-bottom: 12px; font-weight: 800;">dalace client</h1>
+      <p style="font-size: 15px; margin-bottom: 32px; color: var(--muted); line-height: 1.5;">
         Оффлайн-клиент CS:GO с коллекцией сборок 2016–2022.<br>
         Играй без интернета, без обновлений, без банов.
       </p>
       
-      <div class="social-links" style="margin-bottom: 32px; gap: 8px;">
-        <a href="https://discord.gg/VhvKBN6HtZ" target="_blank" class="social-btn" style="padding: 8px 16px; font-size: 13px;">Discord</a>
-        <a href="https://github.com/FeaturedVX" target="_blank" class="social-btn" style="padding: 8px 16px; font-size: 13px;">GitHub</a>
-        <a href="https://t.me/dalace_client" target="_blank" class="social-btn" style="padding: 8px 16px; font-size: 13px;">Telegram</a>
+      <div class="social-links" style="margin-bottom: 32px; gap: 8px; flex-direction: column; width: 100%; max-width: 250px;">
+        <a href="https://discord.gg/VhvKBN6HtZ" target="_blank" class="social-btn" style="justify-content: center; border-radius: 4px;">Discord</a>
+        <a href="https://github.com/FeaturedVX" target="_blank" class="social-btn" style="justify-content: center; border-radius: 4px;">GitHub</a>
+        <a href="https://t.me/dalace_client" target="_blank" class="social-btn" style="justify-content: center; border-radius: 4px;">Telegram</a>
+        <a href="https://steamcommunity.com/groups/dalace" target="_blank" class="social-btn" style="justify-content: center; border-radius: 4px;">Steam</a>
       </div>
 
-      <a href="/builds.html" class="btn-big" style="text-decoration: none; display: inline-block; padding: 14px 28px;">Перейти к сборкам →</a>
+      <a href="/builds.html" class="btn-big" style="text-decoration: none; display: inline-block; width: 100%; border-radius: 4px;">Перейти к сборкам →</a>
     </div>
 
     <!-- ПРАВАЯ ЧАСТЬ (НОВОСТИ) -->
@@ -190,36 +199,41 @@
         <div class="slider-track" id="sliderTrack">
           <div style="color:var(--muted); width:100%; text-align:center; padding: 40px;">Загрузка...</div>
         </div>
-        <div class="slider-dots" id="sliderDots"></div>
+        <div class="slider-dots" id="sliderDots" style="bottom: 12px;"></div>
       </div>
     </div>
   </div>
 
   <!-- ДОП. СЕКЦИИ -->
-  <div class="extra-sections">
+  <div class="extra-sections" style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px;">
+    
+    <!-- СКАЧАТЬ МОД -->
     <div class="info-box">
       <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;">
         <div style="flex: 1; min-width: 300px;">
-          <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 16px;">Скачать мод</h2>
-          <p style="color: var(--muted); font-size: 16px; line-height: 1.6; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">Скачать мод</h2>
+          <p style="color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
             Скачать файлы мода можно здесь: 
             <a href="https://drive.google.com/file/d/1sS8XDsbQasimrfo5POhTxtZ3LCW06v6N/view?usp=sharing" target="_blank" style="color: var(--acc); text-decoration: underline; font-weight: 600;">Основная сборка требует замену оригинальной CSGO</a>. 
             Далее файлы из архива перекидать в папку с игрой. Для других сборок посетите вкладку 'Сборки'.
           </p>
-          <p style="color: var(--muted); font-size: 16px; line-height: 1.6; margin-bottom: 24px;">
+          <p style="color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
             <b style="color: #ff6b6b;">Важно:</b> на CS2 или на бета-версии CS2 мод не пойдёт, нужна именно эта CS:GO.
           </p>
-          <a href="/builds.html" class="btn-steam" style="text-decoration: none; padding: 14px 30px; display: inline-flex; align-items: center; justify-content: center;">Перейти к сборкам</a>
+          <a href="/builds.html" class="btn-steam" style="text-decoration: none; padding: 12px 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px;">Перейти к сборкам</a>
         </div>
-        <div style="flex-shrink: 0;">
-          <iframe src="https://store.steampowered.com/widget/4465480/" frameborder="0" width="100%" height="190"></iframe>
+        
+        <!-- ИСПРАВЛЕННЫЙ ВИДЖЕТ -->
+        <div class="widget-container">
+          <iframe src="https://store.steampowered.com/widget/4465480/" frameborder="0"></iframe>
         </div>
       </div>
     </div>
 
-    <div class="info-box" style="max-width: 800px; margin: 0 auto; text-align: center;">
-      <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 20px;">Вернись в 2016-й</h2>
-      <p style="color: var(--muted); font-size: 16px; line-height: 1.7;">
+    <!-- НОСТАЛЬГИЯ -->
+    <div class="info-box" style="text-align: center;">
+      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">Вернись в 2016-й</h2>
+      <p style="color: var(--muted); font-size: 15px; line-height: 1.7;">
         Помнишь те самые вечера в Dust II? Те самые старые и любимые карты, на которых мы проводили сотни часов? Counter-Strike: Global Offensive навсегда останется в наших сердцах.
         <br><br>
         Наш клиент возвращает всё это. Мы собрали лучшие версии игры с 2016 по 2021 год, чтобы ты снова мог почувствовать ту самую атмосферу, вспомнить старый интерфейс, звуки и любимые патчи.
