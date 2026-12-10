@@ -10,7 +10,6 @@
   .hero-section {
     position: relative;
     background-color: #0d0f12;
-    /* Твой фон и затемнение */
     background-image: 
       linear-gradient(rgba(13, 15, 18, 0.6), rgba(13, 15, 18, 0.6)), 
       url('/assets/icons/background_widget.png');
@@ -18,7 +17,7 @@
     background-position: center;
     background-repeat: no-repeat;
     border: 1px solid var(--line);
-    border-radius: 4px; /* Строгие квадратные углы */
+    border-radius: 4px;
     padding: 60px 40px;
     backdrop-filter: blur(10px);
     text-align: center;
@@ -78,7 +77,6 @@
     display: none;
   }
 
-  /* Новый формат новости: картинка на весь блок, текст поверх снизу */
   .news-section .slider-container {
     border: none;
     box-shadow: none;
@@ -156,19 +154,23 @@
     width: max-content;
   }
 
-  /* Доп. секции */
   .extra-sections {
     display: flex;
     flex-direction: column;
     gap: 24px;
     margin-bottom: 48px;
   }
+  
   .info-box {
     background: rgba(15, 18, 22, 0.85);
     border: 1px solid var(--line);
     border-radius: 4px;
     padding: 40px;
     backdrop-filter: blur(10px);
+    /* Новая базовая настройка для фона */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
   /* Виджет */
@@ -245,17 +247,17 @@
   <!-- ДОП. СЕКЦИИ -->
   <div class="extra-sections">
     
-    <!-- СКАЧАТЬ МОД -->
-    <div class="info-box">
+    <!-- СКАЧАТЬ МОД (Добавлен фон background_widget1.png) -->
+    <div class="info-box" style="background-image: linear-gradient(rgba(13, 15, 18, 0.75), rgba(13, 15, 18, 0.75)), url('/assets/icons/background_widget1.png');">
       <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;">
         <div style="flex: 1; min-width: 300px;">
-          <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">Скачать мод</h2>
-          <p style="color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px; color: #fff;">Скачать мод</h2>
+          <p style="color: #ccc; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
             Скачать файлы мода можно здесь: 
             <a href="https://drive.google.com/file/d/1sS8XDsbQasimrfo5POhTxtZ3LCW06v6N/view?usp=sharing" target="_blank" style="color: var(--acc); text-decoration: underline; font-weight: 600;">Основная сборка требует замену оригинальной CSGO</a>. 
             Далее файлы из архива перекидать в папку с игрой. Для других сборок нажмите кнопку ниже. Для сборок 2016-2021 не нужно CS:GO из стима, архив извлекается в свободную папку и запускается через .bat или .exe.
           </p>
-          <p style="color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+          <p style="color: #ccc; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
             <b style="color: #ff6b6b;">Важно:</b> на CS2 или на бета-версии CS2 мод не пойдёт, нужна именно эта CS:GO.
           </p>
           <a href="/builds.html" class="btn-steam" style="text-decoration: none; padding: 12px 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px;">Перейти к сборкам</a>
@@ -267,17 +269,18 @@
       </div>
     </div>
 
-    <!-- НОСТАЛЬГИЯ -->
-    <div class="info-box" style="text-align: center;">
-      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">Вернись в 2016-й</h2>
-      <p style="color: var(--muted); font-size: 15px; line-height: 1.7;">
+    <!-- НОСТАЛЬГИЯ (Добавлен фон background_widget2.png) -->
+    <div class="info-box" style="background-image: linear-gradient(rgba(13, 15, 18, 0.75), rgba(13, 15, 18, 0.75)), url('/assets/icons/background_widget2.png'); text-align: center;">
+      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px; color: #fff;">Вернись в 2016-й</h2>
+      <p style="color: #ccc; font-size: 15px; line-height: 1.7;">
         Помнишь те самые вечера в Dust II? Те самые старые и любимые карты, на которых мы проводили сотни часов? Counter-Strike: Global Offensive навсегда останется в наших сердцах.
         <br><br>
         Наш клиент возвращает всё это. Мы собрали лучшие версии игры с 2016 по 2021 год, чтобы ты снова мог почувствовать ту самую атмосферу, вспомнить старый интерфейс, звуки и любимые патчи.
       </p>
     </div>
   </div>
-    <!-- НОВОСТИ (НИЖЕ) -->
+  
+  <!-- НОВОСТИ (НИЖЕ) -->
   <section class="news-section">
     <h2 class="section-title">Последние новости</h2>
     <div class="slider-container">
