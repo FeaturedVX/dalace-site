@@ -6,11 +6,19 @@
 <title>dalace client — Главная</title>
 <link rel="stylesheet" href="/css/style.css">
 <style>
-  /* Строгие квадратные блоки */
+  
   .hero-section {
-    background: rgba(15, 18, 22, 0.85);
+    position: relative;
+    background-color: #0d0f12;
+    /* Твой фон и затемнение */
+    background-image: 
+      linear-gradient(rgba(13, 15, 18, 0.6), rgba(13, 15, 18, 0.6)), 
+      url('/assets/icons/background_widget.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 4px; /* Строгие квадратные углы */
     padding: 60px 40px;
     backdrop-filter: blur(10px);
     text-align: center;
