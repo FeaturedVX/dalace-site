@@ -6,82 +6,97 @@
 <title>dalace client — Профиль</title>
 <link rel="stylesheet" href="/css/style.css">
 <style>
-  /* Стили для нового профиля */
+  /* Стили для профиля */
   .steam-profile-wrap {
-    max-width: 1000px;
+    max-width: 900px;
     margin: 0 auto;
-    background: rgba(18, 30, 26, 0.85);
+    background: #171a21;
     border-radius: 12px;
-    border: 1px solid var(--line);
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     margin-bottom: 32px;
-    backdrop-filter: blur(10px);
   }
   .steam-header {
     position: relative;
     background: #1b2838;
-    background-image: linear-gradient(to right, rgba(10, 17, 16, 0.9), rgba(10, 17, 16, 0.3)), url('https://community.cloudflare.steamstatic.com/public/images/profile/header_bg.jpg');
+    background-image: linear-gradient(to right, rgba(23, 26, 33, 0.9), rgba(23, 26, 33, 0.3)), url('https://community.cloudflare.steamstatic.com/public/images/profile/header_bg.jpg');
     background-size: cover;
     background-position: center;
-    padding: 32px;
+    padding: 24px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
     flex-wrap: wrap;
     gap: 24px;
   }
-  .steam-user-info { display: flex; align-items: center; gap: 20px; z-index: 2; }
+  .steam-user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+  }
   .steam-avatar-box {
     position: relative;
-    width: 120px; height: 120px;
-    border-radius: 8px; border: 3px solid #000;
+    width: 120px;
+    height: 120px;
+    border-radius: 8px;
+    border: 3px solid #000;
     box-shadow: 0 0 10px rgba(0,0,0,0.5);
-    background: #000; flex-shrink: 0;
+    background: #000;
+    flex-shrink: 0;
   }
-  .steam-avatar-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
-  .steam-details h1 { font-size: 28px; color: #fff; font-weight: normal; margin-bottom: 4px; }
-  .steam-realname { color: #8f98a0; font-size: 14px; margin-bottom: 8px; }
-  .steam-link { color: #ebebeb; font-size: 14px; text-decoration: none; transition: 0.2s;}
-  .steam-link:hover { color: var(--acc-2); }
+  .steam-avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  .steam-details h1 {
+    font-size: 28px;
+    color: #fff;
+    font-weight: normal;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .steam-realname {
+    color: #8f98a0;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .steam-link {
+    color: #ebebeb;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .steam-link:hover { color: #66c0f4; }
   
-  .steam-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+  .steam-bio-section {
     padding: 32px;
+    background: rgba(0,0,0,0.2);
   }
-  @media (max-width: 768px) { .steam-content { grid-template-columns: 1fr; } }
-
-  .steam-block h3 {
-    color: var(--acc-2); font-size: 18px; margin-bottom: 16px;
-    border-bottom: 1px solid var(--line); padding-bottom: 8px;
-    text-transform: uppercase; letter-spacing: 1px;
+  .steam-bio-section h3 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 16px;
+    font-weight: 500;
   }
-  
-  .friend-card, .game-card {
-    display: flex; align-items: center; gap: 12px;
-    background: rgba(0,0,0,0.3); padding: 12px;
-    border-radius: 6px; margin-bottom: 10px;
-    border: 1px solid var(--line);
-    transition: 0.2s;
-  }
-  .friend-card:hover, .game-card:hover { border-color: var(--acc-2); }
-  .friend-card img { width: 40px; height: 40px; border-radius: 4px; background: #000; }
-  .friend-name { font-size: 15px; color: var(--txt); font-weight: 600; }
-  .game-icon { width: 40px; height: 40px; border-radius: 4px; background: #000; }
-  .game-info { display: flex; flex-direction: column; }
-  .game-name { font-size: 15px; color: var(--txt); font-weight: 600; }
-  .game-time { font-size: 12px; color: var(--muted); }
-
-  .steam-actions { padding: 0 32px 32px 32px; text-align: right; }
   .steam-btn-logout {
-    background: var(--acc); border: none; border-radius: 4px;
-    color: #fff; padding: 10px 24px; font-size: 15px;
-    text-decoration: none; transition: 0.2s; display: inline-block;
+    background: #2a3f5a;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    padding: 10px 24px;
+    font-size: 15px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 16px;
   }
-  .steam-btn-logout:hover { background: #e63939; }
+  .steam-btn-logout:hover {
+    background: #3a567a;
+  }
 </style>
 </head>
 <body>
@@ -89,7 +104,55 @@
 <!-- Снег -->
 <canvas id="snow-canvas"></canvas>
 <script>
-  // Твой скрипт снега (можно вставить такой же, как на главной)
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  let particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Snowflake {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.size = Math.random() * 3 + 1;
+      this.speed = Math.random() * 1 + 0.5;
+      this.opacity = Math.random() * 0.5 + 0.3;
+    }
+    update() {
+      this.y += this.speed;
+      this.x += Math.sin(this.y / 30) * 0.5;
+      if (this.y > height) {
+        this.y = -10;
+        this.x = Math.random() * width;
+      }
+    }
+    draw() {
+      ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 100; i++) {
+    particles.push(new Snowflake());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
 </script>
 
 <header class="topbar">
@@ -104,7 +167,10 @@
         <img id="userAvatar" src="" alt="">
         <span id="userName">Никнейм</span>
       </a>
-      <a href="/api/auth-steam" id="loginBtn" class="btn-steam">Войти через Steam</a>
+      <a href="/api/auth-steam" id="loginBtn" class="btn-steam">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+        Войти через Steam
+      </a>
     </div>
   </div>
 </header>
@@ -113,7 +179,7 @@
   <div id="profileContent" style="display:none">
     <div class="steam-profile-wrap">
       
-      <!-- Шапка -->
+      <!-- Шапка профиля Steam -->
       <div class="steam-header" id="steamHeader">
         <div class="steam-user-info">
           <div class="steam-avatar-box">
@@ -122,33 +188,20 @@
           <div class="steam-details">
             <h1 id="pSteamName">Player</h1>
             <div class="steam-realname" id="pRealName"></div>
-            <a id="pSteamUrl" target="_blank" rel="noopener" class="steam-link">Мой профиль Steam →</a>
+            <a id="pSteamUrl" target="_blank" rel="noopener" class="steam-link">Мой профиль Steam</a>
           </div>
         </div>
       </div>
 
-      <!-- Контент: Друзья и Игры -->
-      <div class="steam-content">
-        <!-- Левая колонка: Друзья -->
-        <div class="steam-block">
-          <h3>Друзья</h3>
-          <div id="friendsList">
-            <p style="color: var(--muted); font-size: 14px;">Загрузка друзей...</p>
-          </div>
-        </div>
-
-        <!-- Правая колонка: Игры -->
-        <div class="steam-block">
-          <h3>Недавние игры</h3>
-          <div id="gamesList">
-            <p style="color: var(--muted); font-size: 14px;">Загрузка игр...</p>
-          </div>
+      <!-- Блок с описанием -->
+      <div class="steam-bio-section">
+        <h3>Информация</h3>
+        <p style="color: var(--muted); font-size: 15px;">Ваш профиль авторизован через Steam. Данные подтягиваются автоматически из вашего аккаунта.</p>
+        <div>
+          <a href="/api/auth-logout" class="steam-btn-logout">Выйти</a>
         </div>
       </div>
 
-      <div class="steam-actions">
-        <a href="/api/auth-logout" class="steam-btn-logout">Выйти</a>
-      </div>
     </div>
   </div>
 
@@ -169,50 +222,21 @@ async function initProfile() {
       const u = data.user;
       document.getElementById('profileContent').style.display = 'block';
       
-      // Базовая инфа
-      if (u.avatar) document.getElementById('pAvatar').src = u.avatar;
+      if (u.avatar) {
+        document.getElementById('pAvatar').src = u.avatar;
+      }
+      
       document.getElementById('pSteamName').textContent = u.steamName;
       document.getElementById('pSteamUrl').href = u.profileUrl;
-      if (u.realName) document.getElementById('pRealName').textContent = u.realName;
+      
+      if (u.realName) {
+        document.getElementById('pRealName').textContent = u.realName;
+      }
 
-      // Фон профиля
+      // Баннер профиля (если есть)
       if (u.background) {
         const header = document.getElementById('steamHeader');
-        header.style.backgroundImage = `linear-gradient(to right, rgba(10, 17, 16, 0.9), rgba(10, 17, 16, 0.3)), url('${u.background}')`;
-      }
-
-      // Рендер друзей
-      const friendsList = document.getElementById('friendsList');
-      if (u.friends && u.friends.length > 0) {
-        friendsList.innerHTML = u.friends.map(f => `
-          <div class="friend-card">
-            <img src="https://avatars.steamstatic.com/${f.avatar || 'fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg'}" alt="friend">
-            <div>
-              <div class="friend-name">Steam User ${f.steamid.slice(-4)}</div>
-              <div style="font-size: 12px; color: var(--muted);">Друг в Steam</div>
-            </div>
-          </div>
-        `).join('');
-      } else {
-        friendsList.innerHTML = '<p style="color: var(--muted); font-size: 14px;">Список друзей скрыт или пуст.</p>';
-      }
-
-      // Рендер игр
-      const gamesList = document.getElementById('gamesList');
-      if (u.recentGames && u.recentGames.length > 0) {
-        gamesList.innerHTML = u.recentGames.map(g => {
-          const hours = Math.round(g.playtime_forever / 60);
-          return `
-          <div class="game-card">
-            <img src="https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/header.jpg" class="game-icon" alt="game">
-            <div class="game-info">
-              <div class="game-name">${g.name}</div>
-              <div class="game-time">${hours} ч. в игре</div>
-            </div>
-          </div>
-        `}).join('');
-      } else {
-        gamesList.innerHTML = '<p style="color: var(--muted); font-size: 14px;">Игры скрыты или нет недавней активности.</p>';
+        header.style.backgroundImage = `linear-gradient(to right, rgba(23, 26, 33, 0.9), rgba(23, 26, 33, 0.3)), url('${u.background}')`;
       }
 
     } else {
