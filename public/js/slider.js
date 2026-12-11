@@ -1,4 +1,4 @@
-const NEWS_COUNT = 2; // Количество твоих новостей
+const NEWS_COUNT = 2;
 let currentSlide = 0;
 let slideInterval;
 
@@ -21,7 +21,6 @@ async function initSlider() {
     } catch (e) { console.warn('news error', idx, e); }
   }
 
-  // Сортировка по дате
   items.sort((a, b) => new Date(b.date) - new Date(a.date));
 
   if (items.length === 0) {
@@ -29,11 +28,13 @@ async function initSlider() {
     return;
   }
 
-  // Рендер слайдов
+  // Рендерим слайды
   track.innerHTML = items.map(n => `
     <div class="slide">
       <div class="slide-content">
+        <!-- Картинка на задний план -->
         <div class="slide-img" style="background-image: url('${n.image}')"></div>
+        <!-- Текст поверх картинки -->
         <div class="slide-text">
           <div class="news-date">${n.date}</div>
           <h3>${n.title}</h3>
@@ -43,12 +44,11 @@ async function initSlider() {
     </div>
   `).join('');
 
-  // Рендер точек
+  // Точки
   dotsContainer.innerHTML = items.map((_, i) => 
     `<button class="slider-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></button>`
   ).join('');
 
-  // Обработчики
   const dots = document.querySelectorAll('.slider-dot');
   dots.forEach(dot => {
     dot.addEventListener('click', () => {
@@ -57,7 +57,6 @@ async function initSlider() {
     });
   });
 
-  // Запуск таймера
   startTimer();
 }
 
@@ -82,7 +81,7 @@ function nextSlide() {
 }
 
 function startTimer() {
-  slideInterval = setInterval(nextSlide, 5000); // 5000 мс = 5 секунд
+  slideInterval = setInterval(nextSlide, 5000);
 }
 
 function resetTimer() {
