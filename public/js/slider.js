@@ -21,20 +21,16 @@ async function initSlider() {
     } catch (e) { console.warn('news error', idx, e); }
   }
 
-  items.sort((a, b) => new Date(b.date) - new Date(a.date));
-
   if (items.length === 0) {
     track.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--muted);">Новостей пока нет</div>';
     return;
   }
 
-  // Рендерим слайды
+  // Рендер слайдов
   track.innerHTML = items.map(n => `
     <div class="slide">
       <div class="slide-content">
-        <!-- Картинка на задний план -->
         <div class="slide-img" style="background-image: url('${n.image}')"></div>
-        <!-- Текст поверх картинки -->
         <div class="slide-text">
           <div class="news-date">${n.date}</div>
           <h3>${n.title}</h3>
