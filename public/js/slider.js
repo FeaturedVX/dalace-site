@@ -1,4 +1,4 @@
-const NEWS_COUNT = 2; // Количество твоих новостей
+const NEWS_COUNT = 2;
 let currentSlide = 0;
 let slideInterval;
 
@@ -11,17 +11,27 @@ async function initSlider() {
   for (let i = 0; i < NEWS_COUNT; i++) {
     const idx = String(i).padStart(2, '0');
     try {
-      const res = await fetch(`/assets/news/news_${idx}.js`);
-      if (!res.ok) continue;
-      const text = await res.text();
-      const json = text.replace(/^window\.__news\s*=\s*/, '').replace(/;\s*$/, '');
-      const news = JSON.parse(json);
-      news.image = `/assets/news/news_${idx}.png`;
-      items.push(news);
-    } catch (e) { console.warn('news error', idx, e); }
+      // Загружаем новость как скрипт (это надежнее для Cloudflare)
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = `/assets/news/news_${idx}.js?t=${Date.now()}`; // t=... чтобы кэш не мешал
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+
+      // Данные теперь лежат в глобальной переменной window.__news
+      if (window.__news) {
+        const news = window.__news;
+        news.image = `/assets/news/news_${idx}.png`;
+        items.push(news);
+      }
+    } catch (e) { 
+      console.warn('news error', idx, e); 
+    }
   }
 
-  // Сортировка по дате
+  // Сортировка по дате (новые сверху)
   items.sort((a, b) => new Date(b.date) - new Date(a.date));
 
   if (items.length === 0) {
@@ -36,8 +46,8 @@ async function initSlider() {
         <div class="slide-img" style="background-image: url('${n.image}')"></div>
         <div class="slide-text">
           <div class="news-date">${n.date}</div>
-          <h3>${n.title}</h3>
-          <p>${n.text}</p>
+          <h3>${n.title || 'Заголовок'}</h3>
+          <p>${n.text || 'Описание новости'}</p>
         </div>
       </div>
     </div>
@@ -82,7 +92,7 @@ function nextSlide() {
 }
 
 function startTimer() {
-  slideInterval = setInterval(nextSlide, 5000); // 5000 мс = 5 секунд
+  slideInterval = setInterval(nextSlide, 5000);
 }
 
 function resetTimer() {
