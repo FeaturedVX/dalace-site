@@ -14,11 +14,8 @@ async function initSlider() {
       const res = await fetch(`/assets/news/news_${idx}.js`);
       if (!res.ok) continue;
       const text = await res.text();
-      
-      // Парсим файл как чистый JSON
       const json = text.replace(/^window\.__news\s*=\s*/, '').replace(/;\s*$/, '');
       const news = JSON.parse(json);
-      
       news.image = `/assets/news/news_${idx}.png`;
       items.push(news);
     } catch (e) { console.warn('news error', idx, e); }
