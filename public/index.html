@@ -6,22 +6,17 @@
 <title>dalace client — Главная</title>
 <link rel="stylesheet" href="/css/style.css">
 <style>
-  
+  /* Строгие квадратные блоки */
   .hero-section {
-    position: relative;
-    background-color: #0d0f12;
-    background-image: 
-      linear-gradient(rgba(13, 15, 18, 0.6), rgba(13, 15, 18, 0.6)), 
-      url('/assets/icons/background_widget.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: rgba(15, 18, 22, 0.85);
     border: 1px solid var(--line);
     border-radius: 4px;
     padding: 60px 40px;
     backdrop-filter: blur(10px);
     text-align: center;
     margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
   }
 
   .social-links {
@@ -77,6 +72,7 @@
     display: none;
   }
 
+  /* Новый формат новости: картинка на весь блок, текст поверх снизу */
   .news-section .slider-container {
     border: none;
     box-shadow: none;
@@ -154,23 +150,19 @@
     width: max-content;
   }
 
+  /* Доп. секции */
   .extra-sections {
     display: flex;
     flex-direction: column;
     gap: 24px;
     margin-bottom: 48px;
   }
-  
   .info-box {
     background: rgba(15, 18, 22, 0.85);
     border: 1px solid var(--line);
     border-radius: 4px;
     padding: 40px;
     backdrop-filter: blur(10px);
-    /* Новая базовая настройка для фона */
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
   }
 
   /* Виджет */
@@ -191,6 +183,60 @@
 </head>
 <body>
 
+<!-- Снег -->
+<canvas id="snow-canvas"></canvas>
+<script>
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  let particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Snowflake {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.size = Math.random() * 3 + 1;
+      this.speed = Math.random() * 1 + 0.5;
+      this.opacity = Math.random() * 0.5 + 0.3;
+    }
+    update() {
+      this.y += this.speed;
+      this.x += Math.sin(this.y / 30) * 0.5;
+      if (this.y > height) {
+        this.y = -10;
+        this.x = Math.random() * width;
+      }
+    }
+    draw() {
+      ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 100; i++) {
+    particles.push(new Snowflake());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
 <header class="topbar">
   <div class="nav-container">
     <nav class="nav-links">
@@ -203,10 +249,10 @@
         <img id="userAvatar" src="" alt="">
         <span id="userName">Никнейм</span>
       </a>
-<a href="/api/auth-steam" id="loginBtn" class="btn-steam" style="display: flex; align-items: center; gap: 8px; justify-content: center;">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
-  Войти через Steam
-</a>
+      <a href="/api/auth-steam" id="loginBtn" class="btn-steam">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+        Войти через Steam
+      </a>
     </div>
   </div>
 </header>
@@ -250,17 +296,17 @@
   <!-- ДОП. СЕКЦИИ -->
   <div class="extra-sections">
     
-    <!-- СКАЧАТЬ МОД (Добавлен фон background_widget1.png) -->
-    <div class="info-box" style="background-image: linear-gradient(rgba(13, 15, 18, 0.75), rgba(13, 15, 18, 0.75)), url('/assets/icons/background_widget1.png');">
+    <!-- СКАЧАТЬ МОД -->
+    <div class="info-box">
       <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;">
         <div style="flex: 1; min-width: 300px;">
-          <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px; color: #fff;">Скачать мод</h2>
-          <p style="color: #ccc; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">Скачать мод</h2>
+          <p style="color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
             Скачать файлы мода можно здесь: 
             <a href="https://drive.google.com/file/d/1sS8XDsbQasimrfo5POhTxtZ3LCW06v6N/view?usp=sharing" target="_blank" style="color: var(--acc); text-decoration: underline; font-weight: 600;">Основная сборка требует замену оригинальной CSGO</a>. 
             Далее файлы из архива перекидать в папку с игрой. Для других сборок нажмите кнопку ниже. Для сборок 2016-2021 не нужно CS:GO из стима, архив извлекается в свободную папку и запускается через .bat или .exe.
           </p>
-          <p style="color: #ccc; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+          <p style="color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
             <b style="color: #ff6b6b;">Важно:</b> на CS2 или на бета-версии CS2 мод не пойдёт, нужна именно эта CS:GO.
           </p>
           <a href="/builds.html" class="btn-steam" style="text-decoration: none; padding: 12px 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px;">Перейти к сборкам</a>
@@ -272,10 +318,10 @@
       </div>
     </div>
 
-    <!-- НОСТАЛЬГИЯ (Добавлен фон background_widget2.png) -->
-    <div class="info-box" style="background-image: linear-gradient(rgba(13, 15, 18, 0.75), rgba(13, 15, 18, 0.75)), url('/assets/icons/background_widget2.png'); text-align: center;">
-      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px; color: #fff;">Вернись в 2016-й</h2>
-      <p style="color: #ccc; font-size: 15px; line-height: 1.7;">
+    <!-- НОСТАЛЬГИЯ -->
+    <div class="info-box" style="text-align: center;">
+      <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">Вернись в 2016-й</h2>
+      <p style="color: var(--muted); font-size: 15px; line-height: 1.7;">
         Помнишь те самые вечера в Dust II? Те самые старые и любимые карты, на которых мы проводили сотни часов? Counter-Strike: Global Offensive навсегда останется в наших сердцах.
         <br><br>
         Наш клиент возвращает всё это. Мы собрали лучшие версии игры с 2016 по 2021 год, чтобы ты снова мог почувствовать ту самую атмосферу, вспомнить старый интерфейс, звуки и любимые патчи.
