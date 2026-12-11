@@ -84,5 +84,4 @@ function resetTimer() {
   clearInterval(slideInterval);
   startTimer();
 }
-
 initSlider();
