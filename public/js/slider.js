@@ -14,8 +14,11 @@ async function initSlider() {
       const res = await fetch(`/assets/news/news_${idx}.js`);
       if (!res.ok) continue;
       const text = await res.text();
+      
+      // Парсим файл как чистый JSON
       const json = text.replace(/^window\.__news\s*=\s*/, '').replace(/;\s*$/, '');
       const news = JSON.parse(json);
+      
       news.image = `/assets/news/news_${idx}.png`;
       items.push(news);
     } catch (e) { console.warn('news error', idx, e); }
@@ -26,7 +29,7 @@ async function initSlider() {
     return;
   }
 
-  // Рендер слайдов
+  // Рендерим слайды ровно в том порядке, в котором они загрузились (00, 01)
   track.innerHTML = items.map(n => `
     <div class="slide">
       <div class="slide-content">
@@ -40,7 +43,6 @@ async function initSlider() {
     </div>
   `).join('');
 
-  // Точки
   dotsContainer.innerHTML = items.map((_, i) => 
     `<button class="slider-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></button>`
   ).join('');
@@ -53,6 +55,7 @@ async function initSlider() {
     });
   });
 
+  goToSlide(0);
   startTimer();
 }
 
@@ -84,4 +87,5 @@ function resetTimer() {
   clearInterval(slideInterval);
   startTimer();
 }
+
 initSlider();
